@@ -4,16 +4,71 @@ Frontend del sistema POS, construido con [Nuxt 4](https://nuxt.com) + Vue 3, Pin
 
 ## Requisitos previos
 
-- Node.js 20+
-- [pnpm](https://pnpm.io/) (el proyecto usa `pnpm-lock.yaml` y `pnpm-workspace.yaml`)
-- [mkcert](https://github.com/FiloSottile/mkcert) para generar certificados HTTPS locales (el servidor de desarrollo corre en HTTPS)
-- La API backend corriendo (por defecto se espera en `https://localhost:7005`)
+Las versiones indicadas como "usadas en desarrollo" son con las que se construyó y probó el proyecto; la columna "mínima" es la versión más baja que cumple los requisitos de las dependencias.
+
+### Herramientas
+
+| Herramienta | Versión usada en desarrollo | Mínima soportada | Notas |
+|-------------|-----------------------------|------------------|-------|
+| [Node.js](https://nodejs.org/) | **24.19.0** (LTS) | `22.22.3` (o `24.15.0`+ / `26.0.0`+) | Requisito de `nuxt@4.6.4` (`^22.22.3 \|\| ^24.15.0 \|\| >=26.0.0`). Node 20 y 22 anteriores a 22.22.3 **no** funcionan. |
+| [pnpm](https://pnpm.io/) | **12.18.0** | `9.x` | `pnpm-lock.yaml` usa `lockfileVersion: 9.0` (pnpm 9 o superior). npm y yarn no están soportados. |
+| [mkcert](https://github.com/FiloSottile/mkcert) | **1.4.4** | `1.4.x` | Genera los certificados HTTPS locales (el servidor de desarrollo corre en HTTPS). |
+| [Git](https://git-scm.com/) | **2.55.0** | cualquier versión reciente | Para clonar el repositorio. |
+| API backend | — | — | Debe estar corriendo en `https://localhost:7005` (configurable, ver abajo). |
+
+Comprueba tus versiones con:
+
+```bash
+node -v      # v24.19.0
+pnpm -v      # 12.18.0
+mkcert -version   # v1.4.4
+```
+
+### Dependencias del proyecto (versiones exactas resueltas en `pnpm-lock.yaml`)
+
+| Paquete | Versión | Tipo |
+|---------|---------|------|
+| `nuxt` | 4.6.4 | dependencies |
+| `vue` | 3.5.45 | dependencies |
+| `vue-router` | 5.4.0 | dependencies |
+| `pinia` | 4.1.0 | dependencies |
+| `@pinia/nuxt` | 1.0.3 | dependencies |
+| `zod` | 4.6.7 | dependencies |
+| `tailwindcss` | 4.3.5 | devDependencies |
+| `@tailwindcss/vite` | 4.3.5 | devDependencies |
+| `typescript` | 5.8.3 | devDependencies |
+| `vue-tsc` | 3.3.14 | devDependencies |
+| `vitest` | 5.1.0 | devDependencies |
+| `@nuxt/test-utils` | 4.4.0 | devDependencies |
+| `@types/node` | 26.6.6 | devDependencies |
+
+> Siempre instala con `pnpm install` (respeta el lockfile) para obtener exactamente estas versiones. No uses `npm install` ni `yarn`.
 
 ## Instalación
 
-```bash
-pnpm install
-```
+1. Clona el repositorio y entra a la carpeta:
+
+   ```bash
+   git clone https://github.com/cometwall/comet_POS_MS.git
+   cd comet_POS_MS
+   ```
+
+2. Verifica que usas Node.js `>= 22.22.3` (recomendado `24.19.0`) y habilita pnpm (viene con Corepack, o instálalo con `npm i -g pnpm`):
+
+   ```bash
+   corepack enable
+   pnpm -v
+   ```
+
+3. Instala las dependencias. El script `postinstall` ejecuta `nuxt prepare` automáticamente (genera `.nuxt/`):
+
+   ```bash
+   pnpm install
+   ```
+
+   `pnpm-workspace.yaml` autoriza explícitamente el script de build de `esbuild` (`allowBuilds: esbuild: true`); no necesitas configurarlo.
+
+4. Continúa con los pasos 1 y 2 de abajo (variables de entorno y certificados) antes de levantar el servidor.
 
 ### 1. Variables de entorno
 
