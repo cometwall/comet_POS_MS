@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useUserStore } from '~/stores/user'
-import type { UsuarioDto } from '~/types/user'
+import { useUserStore } from '~/features/user/store'
+import type { UsuarioDto } from '~/features/user/types'
 
 const props = defineProps<{
     abierto: boolean

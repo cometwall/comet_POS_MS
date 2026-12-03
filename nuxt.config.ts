@@ -17,6 +17,14 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@pinia/nuxt'],
 
+  pinia: {
+    storesDirs: ['features/*/store.ts']
+  },
+
+  imports: {
+    dirs: ['features/*/types.ts']
+  },
+
   css:['~/assets/css/main.css'],
 
   vite: { 

@@ -3,7 +3,7 @@ import type {
     ActualizarUsuarioDto, 
     RegistrarUsuarioDto, 
     ResetearPasswordDto, 
-    UsuarioDto} from '~/types/user'
+    UsuarioDto} from '~/features/user/types'
 
 export async function listarUsuariosRequest(
     incluirInactivos: boolean = false

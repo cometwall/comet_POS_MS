@@ -15,7 +15,7 @@ import type {
     RegistrarUsuarioDto,
     ActualizarUsuarioDto,
     ResetearPasswordDto
-} from '~/types/user'
+} from '~/features/user/types'
 
 export const useUserStore = defineStore('user', () => {
 

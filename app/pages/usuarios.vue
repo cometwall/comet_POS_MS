@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useAuthStore } from '~/stores/auth'
-import { useUserStore } from '~/stores/user'
+import { useAuthStore } from '~/features/auth/store'
+import { useUserStore } from '~/features/user/store'
 import CambiarPasswordForm from '~/features/auth/components/CambiarPasswordForm.vue'
 import TablaUsuarios from '~/features/user/components/TablaUsuarios.vue'
 

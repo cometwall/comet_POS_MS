@@ -5,7 +5,7 @@ import type {
     Rol,
     LoginDto,
     CambiarPasswordDto
-} from '~/types/auth'
+} from '~/features/auth/types'
 
 export const useAuthStore = defineStore('auth', () => {
     function logoutLocal(): void {

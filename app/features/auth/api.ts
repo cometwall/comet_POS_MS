@@ -1,5 +1,5 @@
 import { useApi } from '~/composables/useApi'
-import type { AuthRespuestaDto, LoginDto, CambiarPasswordDto } from '~/types/auth'
+import type { AuthRespuestaDto, LoginDto, CambiarPasswordDto } from '~/features/auth/types'
 
 export async function loginRequest(dto: LoginDto): Promise<AuthRespuestaDto> {
     const api = useApi()

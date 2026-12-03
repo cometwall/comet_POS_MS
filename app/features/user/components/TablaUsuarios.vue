@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useUserStore } from '~/stores/user'
+import { useUserStore } from '~/features/user/store'
 import UsuarioFormModal from './UsuarioFormModal.vue'
 import ResetearPasswordModal from './ResetearPasswordModal.vue'
-import type { UsuarioDto } from '~/types/user'
+import type { UsuarioDto } from '~/features/user/types'
 
 const userStore = useUserStore()
 
