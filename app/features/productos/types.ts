@@ -13,6 +13,18 @@ export interface AsignarAtributoDto {
     atributoId: number
     orden: number
 }
+
+export interface CrearVarianteValorInputDto {
+    atributoId: number
+    atributoValorId: number
+}
+
+export interface CrearVarianteDto {
+    sku: string
+    nombre: string
+    precioVenta: number
+    valores: CrearVarianteValorInputDto[]
+}
 // --- DTOs que se reciben del backend
 
 export interface ProductoDto {
@@ -41,4 +53,22 @@ export interface ProductoAtributoDto {
     atributoId: number
     atributoNombre: string
     orden: number
+}
+
+export interface VarianteDto {
+    id: number
+    productoId : number
+    sku: string
+    nombre: string
+    precioVenta: number
+    activa: boolean
+    esDefault: boolean
+    valores: VarianteValorDto[]
+}
+
+export interface VarianteValorDto {
+    atributoId: number
+    atributoNombre: string
+    atributoValorId: number
+    valor: string
 }

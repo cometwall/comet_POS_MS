@@ -5,6 +5,8 @@ import type {
     ProductoCreadoDto,
     ProductoAtributoDto,
     AsignarAtributoDto,
+    VarianteDto,
+    CrearVarianteDto
 } from './types'
 
 export async function listarProductosRequest(): Promise<ProductoDto[]> {
@@ -36,6 +38,23 @@ export async function asignarAtributoProductoRequest(productoId: number, dto: As
     const api = useApi()
 
     return api<ProductoAtributoDto>(`/api/Productos/${productoId}/Atributos/Asignar`, {
+        method: 'POST',
+        body: dto
+    })
+}
+
+export async function obtenerVariantesProductoRequest(productoId: number): Promise<VarianteDto[]> {
+    const api = useApi()
+
+    return api<VarianteDto[]>(`/api/Productos/${productoId}/Variantes`, {
+        method: 'GET'
+    })
+}
+
+export async function crearVarianteRequest(productoId: number, dto: CrearVarianteDto): Promise<VarianteDto> {
+    const api = useApi()
+
+    return api<VarianteDto>(`/api/Productos/${productoId}/Variantes/Crear`, {
         method: 'POST',
         body: dto
     })

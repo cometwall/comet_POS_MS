@@ -3,7 +3,9 @@ import {
     listarProductosRequest,
     crearProductoRequest,
     obtenerAtributosProductoRequest,
-    asignarAtributoProductoRequest
+    asignarAtributoProductoRequest,
+    obtenerVariantesProductoRequest,
+    crearVarianteRequest
 } from './api'
 
 import type { 
@@ -11,13 +13,16 @@ import type {
     CrearProductoDto, 
     ProductoCreadoDto,
     ProductoAtributoDto,
-    AsignarAtributoDto
+    AsignarAtributoDto,
+    VarianteDto,
+    CrearVarianteDto
 } from './types'
 
 export const useProductosStore = defineStore('productos', () => {
     //Estado
     const productos = ref<ProductoDto[]>([])
     const atributosAsignados = ref<ProductoAtributoDto[]>([])
+    const variantes = ref<VarianteDto[]>([])
     const cargando = ref(false)
     const error = ref<string | null>(null)
     //Getters
@@ -61,17 +66,42 @@ export const useProductosStore = defineStore('productos', () => {
         return atributoAsignado
     }
 
+    async function obtenerVariantesProducto(productoId: number): Promise<void> {
+        cargando.value = true
+        error.value = null
+        try {
+            variantes.value = await obtenerVariantesProductoRequest(productoId)
+        } catch (err) {
+            error.value = 'Error al obtener las variantes del producto'
+            throw err
+        } finally {
+            cargando.value = false
+        }
+    }
+
+    async function crearVariante(productoId: number, dto: CrearVarianteDto): Promise<VarianteDto> {
+        const varianteCreada = await crearVarianteRequest(productoId, dto)
+        await obtenerVariantesProducto(productoId)
+        return varianteCreada
+    }
+
     return {
         //Estado
         productos,
         cargando,
         error,
         atributosAsignados,
+        variantes,
+
+        //Getters
+
         //Acciones
         listarProductos,
         crearProducto,
         obtenerAtributosProducto,
-        asignarAtributoProducto
+        asignarAtributoProducto,
+        obtenerVariantesProducto,
+        crearVariante
     }
 
 })
