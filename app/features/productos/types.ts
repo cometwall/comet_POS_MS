@@ -9,6 +9,10 @@ export interface CrearProductoDto {
     precioVenta: number
 }
 
+export interface AsignarAtributoDto {
+    atributoId: number
+    orden: number
+}
 // --- DTOs que se reciben del backend
 
 export interface ProductoDto {
@@ -30,4 +34,11 @@ export interface ProductoCreadoDto {
     varianteId: number
     sku: string
     precioVenta: number
+}
+
+export interface ProductoAtributoDto {
+    productoId: number
+    atributoId: number
+    atributoNombre: string
+    orden: number
 }
