@@ -33,7 +33,7 @@ export function useApi() {
                 opts.retry = 1
                 opts.retryStatusCodes = [401]
             } catch (error){
-                
+                await navigateTo('/login')
             }
 
         }
