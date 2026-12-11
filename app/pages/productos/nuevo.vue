@@ -2,6 +2,7 @@
 import CrearProductoForm from '~/features/productos/components/CrearProductoForm.vue';
 import type { ProductoCreadoDto } from '../../features/productos/types'
 import CollapsibleSection from '~/components/CollapsibleSection.vue';
+import IdentificadorForm from '~/features/identificadores/components/IdentificadorForm.vue';
 
 const productoCreado = ref<ProductoCreadoDto | null>(null)
 </script>
@@ -45,7 +46,9 @@ const productoCreado = ref<ProductoCreadoDto | null>(null)
                 titulo="Códigos de barra"
                 :opcional="true"
             >
-                <p>Proximamente</p>
+                <IdentificadorForm
+                    :variante-id="productoCreado.varianteId"
+                />
             </CollapsibleSection>
             <!-- Etapa 3: Atributos y variantes-->
              <CollapsibleSection
