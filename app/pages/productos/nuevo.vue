@@ -4,6 +4,7 @@ import type { ProductoCreadoDto } from '../../features/productos/types'
 import CollapsibleSection from '~/components/CollapsibleSection.vue';
 import IdentificadorForm from '~/features/identificadores/components/IdentificadorForm.vue';
 import GestionAtributosForm from '~/features/atributos/components/GestionAtributosForm.vue';
+import AsignarAtributosForm from '~/features/productos/components/AsignarAtributosForm.vue';
 
 const productoCreado = ref<ProductoCreadoDto | null>(null)
 </script>
@@ -56,7 +57,9 @@ const productoCreado = ref<ProductoCreadoDto | null>(null)
                 titulo="Atributos y variantes"
                 :opcional="true"
             >
-                <GestionAtributosForm />
+                <AsignarAtributosForm
+                    :producto-id="productoCreado.id"
+                 />
             </CollapsibleSection>
             <!-- Etapa 4: Envases retornables -->
             <CollapsibleSection
