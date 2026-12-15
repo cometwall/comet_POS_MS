@@ -76,7 +76,7 @@ async function asignarRetornable() {
         )
 
         retornableId.value = null
-        cantidadPorUnidad.value = 1
+        cantidadPorUnidad.value = null
 
         exitoMensaje.value = 'Retornable asignado correctamente'
     } catch (error: any) {

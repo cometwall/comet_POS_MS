@@ -4,6 +4,7 @@ import type { ProductoCreadoDto } from '../../features/productos/types'
 import CollapsibleSection from '~/components/CollapsibleSection.vue';
 import IdentificadorForm from '~/features/identificadores/components/IdentificadorForm.vue';
 import AtributosVariantesPanel from '~/features/productos/components/AtributosVariantesPanel.vue';
+import RetornablesPanel from '~/features/retornables/components/RetornablesPanel.vue';
 
 const productoCreado = ref<ProductoCreadoDto | null>(null)
 </script>
@@ -65,7 +66,9 @@ const productoCreado = ref<ProductoCreadoDto | null>(null)
                 titulo="Envases retornables"
                 :opcional="true"
             >
-                <p>Proximamente</p>
+                <RetornablesPanel
+                    :variante-id="productoCreado.varianteId"
+                />
             </CollapsibleSection>
             <!-- Etapa 5: Asignar a sucursal -->
             <section>
