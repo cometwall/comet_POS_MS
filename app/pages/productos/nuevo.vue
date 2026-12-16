@@ -5,6 +5,7 @@ import CollapsibleSection from '~/components/CollapsibleSection.vue';
 import IdentificadorForm from '~/features/identificadores/components/IdentificadorForm.vue';
 import AtributosVariantesPanel from '~/features/productos/components/AtributosVariantesPanel.vue';
 import RetornablesPanel from '~/features/retornables/components/RetornablesPanel.vue';
+import AsignarProductoSucursalForm from '~/features/sucursalProducto/components/AsignarProductoSucursalForm.vue';
 
 const productoCreado = ref<ProductoCreadoDto | null>(null)
 </script>
@@ -82,7 +83,9 @@ const productoCreado = ref<ProductoCreadoDto | null>(null)
                     </span>
                 </div>
                 
-                <p>Proximamente</p>
+                <AsignarProductoSucursalForm
+                    :variante-id="productoCreado.varianteId"
+                />
             </section>
         </template>
     </div>
