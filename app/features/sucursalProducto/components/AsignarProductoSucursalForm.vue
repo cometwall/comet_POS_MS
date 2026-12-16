@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useSucursalesStore } from '~/features/sucursales/store'
 import { useSucursalProductoStore } from '../store'
+import { useAuthStore } from '~/features/auth/store'
 import type { AsignarProductoSucursalDto } from '../types'
 
 const props = defineProps<{
@@ -9,6 +10,7 @@ const props = defineProps<{
 
 const sucursalesStore = useSucursalesStore()
 const sucursalProductoStore = useSucursalProductoStore()
+const authStore = useAuthStore()
 
 const sucursalId = ref<number | null>(null)
 const precioVenta = ref<number | null>(0)
@@ -36,6 +38,19 @@ const sucursalesDisponibles = computed(() =>
     )
 )
 
+const esSuperAdmin = computed(() => authStore.tieneRol('SuperAdmin'))
+const miSucursalId = computed(() => authStore.usuario?.sucursalId ?? null)
+
+const yaAsignadaAMiSucursal = computed(() =>{
+    if (esSuperAdmin.value || miSucursalId.value === null) return false
+    return asignados.value.some(a => a.sucursalId === miSucursalId.value)
+})
+
+const mostrarFormulario = computed(() => {
+    if (esSuperAdmin.value) return sucursalesDisponibles.value.length > 0
+    return !yaAsignadaAMiSucursal.value
+})
+
 //Nombre de la sucursal asignada
 function obtenerNombreSucursal(id: number){
     return sucursalesStore.sucursales.find(
@@ -51,6 +66,9 @@ onMounted(async () => {
         }
 
         await sucursalProductoStore.listarProductosSucursal()
+        if (!esSuperAdmin.value) {
+            sucursalId.value = miSucursalId.value
+        }
     } catch (error: any) {
         errorMensaje.value =
             typeof error.data === 'string'
@@ -216,14 +234,21 @@ async function asignarProductoSucursal() {
             </h3>
 
             <p
-                v-if="sucursalesDisponibles.length === 0"
+                v-if="!mostrarFormulario && esSuperAdmin"
                 class="text-sm text-gray-500"
             >
                 No hay sucursales disponibles para asignar este producto.
             </p>
 
+            <p
+                v-else-if="!mostrarFormulario"
+                class="text-sm text-gray-500"
+            >
+                Este producto ya está asignado a tu sucursal.
+            </p>
+
             <form
-                v-else
+                v-if="mostrarFormulario"
                 class="space-y-3"
                 @submit.prevent="asignarProductoSucursal"
             >
@@ -233,6 +258,7 @@ async function asignarProductoSucursal() {
                     </label>
 
                     <select
+                        v-if="esSuperAdmin"
                         v-model="sucursalId"
                         required
                         class="w-full rounded-lg border px-3 py-2"
@@ -249,6 +275,14 @@ async function asignarProductoSucursal() {
                             {{ sucursal.nombre }}
                         </option>
                     </select>
+
+                    <div
+                        v-else
+                        class="rounded-lg border bg-gray-50 px-3 py-2
+                        text-gray-700"
+                    >
+                        {{ obtenerNombreSucursal(miSucursalId ?? -1) }}
+                    </div>
                 </div>
 
                 <div>
@@ -335,7 +369,7 @@ async function asignarProductoSucursal() {
 
                 <button
                     type="submit"
-                    :disabled="guardandoAsignacion || sucursalesDisponibles.length === 0"
+                    :disabled="guardandoAsignacion || (esSuperAdmin && sucursalesDisponibles.length === 0)"
                     class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700
                     disabled:opacity-50 disabled:cursor-not-allowed"
                 >
