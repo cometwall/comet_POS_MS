@@ -24,9 +24,10 @@ export const useUnidadMedidaStore = defineStore('unidadMedida', () => {
         }
     }
 
-    async function crearUnidadMedida(dto: CrearUnidadMedidaDto): Promise<void> {
-        await crearUnidadMedidaRequest(dto)
+    async function crearUnidadMedida(dto: CrearUnidadMedidaDto): Promise<UnidadMedidaDto> {
+        const unidadCreada = await crearUnidadMedidaRequest(dto)
         await listarUnidadesMedida()
+        return unidadCreada
     }
 
     return {

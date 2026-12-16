@@ -4,6 +4,7 @@ const {isOpen, cerrar } = useSidebar()
 const menuItems = [
     {name: 'Dashboard', to: '/dashboard'},
     {name: 'Usuarios', to: '/usuarios'},
+    {name: 'Nuevo Producto', to: '/productos/nuevo'},
 ]
 
 const handleKeydown = (event: KeyboardEvent) => {

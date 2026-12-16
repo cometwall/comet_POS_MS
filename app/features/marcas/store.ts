@@ -29,9 +29,10 @@ export const useMarcasStore = defineStore('marcas', () => {
         }
     }
 
-    async function crearMarca(dto: CrearMarcaDto): Promise<void> {
-        await crearMarcaRequest(dto)
+    async function crearMarca(dto: CrearMarcaDto): Promise<MarcaDto> {
+        const marcaCreada = await crearMarcaRequest(dto)
         await listarMarcas()
+        return marcaCreada
     }
 
     return {

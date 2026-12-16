@@ -28,9 +28,10 @@ export const useCategoriasStore = defineStore('categorias', () => {
         }
     }
 
-    async function crearCategoria(dto: CrearCategoriaDto): Promise<void>{
-        await crearCategoriaRequest(dto)
+    async function crearCategoria(dto: CrearCategoriaDto): Promise<CategoriaDto>{
+        const categoriaCreada = await crearCategoriaRequest(dto)
         await listarCategorias()
+        return categoriaCreada
     }
 
     return {

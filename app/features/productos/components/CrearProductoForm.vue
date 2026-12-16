@@ -3,6 +3,12 @@
     import { useMarcasStore } from '~/features/marcas/store'
     import { useCategoriasStore } from '~/features/categorias/store'
     import { useUnidadMedidaStore } from '~/features/unidadMedida/store'
+    import CrearMarcaModal from '~/features/marcas/components/CrearMarcaModal.vue'
+    import CrearCategoriaModal from '~/features/categorias/components/CrearCategoriaModal.vue'
+    import CrearUnidadMedidaModal from '~/features/unidadMedida/components/CrearUnidadMedidaModal.vue'
+    import type { MarcaDto } from '~/features/marcas/types'
+    import type { CategoriaDto } from '~/features/categorias/types'
+    import type { UnidadMedidaDto } from '~/features/unidadMedida/types'
 
     import type { CrearProductoDto, ProductoCreadoDto } from '../types'
 
@@ -18,6 +24,11 @@
     const categoriasStore = useCategoriasStore()
     const unidadMedidaStore = useUnidadMedidaStore()
     const productosStore = useProductosStore()
+
+    // Modales para crear nuevas entidades
+    const mostrarCrearMarcaModal = ref(false)
+    const mostrarCrearCategoriaModal = ref(false)
+    const mostrarCrearUnidadMedidaModal = ref(false)
 
     //Datos de los selects
     //Al montar el componente, carga simultaneamente 
@@ -42,6 +53,23 @@
     // Estado
     const cargando = ref(false)
     const errorGeneral = ref('')
+
+    // Handlers de los modales
+    function onMarcaCreada(marca: MarcaDto) {
+        marcaId.value = marca.id
+        mostrarCrearMarcaModal.value = false
+    }
+    
+    function onCategoriaCreada(categoria: CategoriaDto) {
+        categoriaId.value = categoria.id
+        mostrarCrearCategoriaModal.value = false
+    }
+    
+    function onUnidadCreada(unidad: UnidadMedidaDto) {
+        unidadBaseId.value = unidad.id
+        mostrarCrearUnidadMedidaModal.value = false
+    }
+
 
     async function onSubmit() {
         errorGeneral.value = ''
@@ -84,7 +112,7 @@
         </h3>
 
         <form @submit.prevent="onSubmit" class="space-y-4">
-            <!-- Nombre-->
+            <!-- Nombre -->
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700">
                     Nombre
@@ -94,11 +122,11 @@
                     type="text"
                     required
                     placeholder="Nombre del producto"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2
-                    outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
             </div>
 
+            <!-- SKU -->
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700">
                     SKU
@@ -108,11 +136,11 @@
                     type="text"
                     required
                     placeholder="Codigo SKU"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2
-                    outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
             </div>
 
+            <!-- Descripcion -->
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700">
                     Descripcion
@@ -121,19 +149,28 @@
                     v-model="descripcion"
                     rows="3"
                     placeholder="Descripcion del producto"
-                    class="w-full resize-none rounded-lg border border-gray-300 px-3 py-2
-                    outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
             </div>
 
+            <!-- Categoria -->
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700">
-                    Categoria
-                </label>
+                <div class="mb-1 flex items-center justify-between">
+                    <label class="block text-sm font-medium text-gray-700">
+                        Categoria
+                    </label>
+                    <button
+                        type="button"
+                        @click="mostrarCrearCategoriaModal = true"
+                        class="text-sm font-medium text-blue-600 hover:text-blue-700"
+                    >
+                        + Nueva categoria
+                    </button>
+                </div>
+
                 <select
                     v-model="categoriaId"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2
-                    outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
                     <option :value="null">Sin categoria</option>
                     <option
@@ -146,14 +183,24 @@
                 </select>
             </div>
 
+            <!-- Marca -->
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700">
-                    Marca
-                </label>
+                <div class="mb-1 flex items-center justify-between">
+                    <label class="block text-sm font-medium text-gray-700">
+                        Marca
+                    </label>
+                    <button
+                        type="button"
+                        @click="mostrarCrearMarcaModal = true"
+                        class="text-sm font-medium text-blue-600 hover:text-blue-700"
+                    >
+                        + Nueva marca
+                    </button>
+                </div>
+
                 <select
                     v-model="marcaId"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2
-                    outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
                     <option :value="null">Sin marca</option>
                     <option
@@ -166,17 +213,29 @@
                 </select>
             </div>
 
+            <!-- Unidad de medida -->
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700">
-                    Unidad de medida
-                </label>
+                <div class="mb-1 flex items-center justify-between">
+                    <label class="block text-sm font-medium text-gray-700">
+                        Unidad de medida
+                    </label>
+                    <button
+                        type="button"
+                        @click="mostrarCrearUnidadMedidaModal = true"
+                        class="text-sm font-medium text-blue-600 hover:text-blue-700"
+                    >
+                        + Nueva unidad
+                    </button>
+                </div>
+
                 <select
                     v-model="unidadBaseId"
                     required
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2
-                    outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
-                    <option :value="null" disabled>Selecciona una unidad</option>
+                    <option :value="null" disabled>
+                        Selecciona una unidad
+                    </option>
                     <option
                         v-for="unidad in unidadMedidaStore.unidadesMedida"
                         :key="unidad.id"
@@ -187,6 +246,7 @@
                 </select>
             </div>
 
+            <!-- Precio de venta -->
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700">
                     Precio de venta
@@ -198,25 +258,44 @@
                     step="0.01"
                     required
                     placeholder="0.00"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none
-                    focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
             </div>
 
+            <!-- Errores -->
             <p v-if="errorGeneral" class="text-sm text-red-600">
-                {{  errorGeneral }}
+                {{ errorGeneral }}
             </p>
 
+            <!-- Boton crear -->
             <div class="flex justify-end pt-2">
                 <button
                     type="submit"
                     :disabled="cargando"
-                    class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white
-                    hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
+                    class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
                     {{ cargando ? 'Creando producto...' : 'Crear producto' }}
                 </button>
             </div>
         </form>
+
+        <!-- Modales -->
+        <CrearMarcaModal
+            v-if="mostrarCrearMarcaModal"
+            @creada="onMarcaCreada"
+            @cerrar="mostrarCrearMarcaModal = false"
+        />
+
+        <CrearCategoriaModal
+            v-if="mostrarCrearCategoriaModal"
+            @creada="onCategoriaCreada"
+            @cerrar="mostrarCrearCategoriaModal = false"
+        />
+
+        <CrearUnidadMedidaModal
+            v-if="mostrarCrearUnidadMedidaModal"
+            @creada="onUnidadCreada"
+            @cerrar="mostrarCrearUnidadMedidaModal = false"
+        />
     </div>
 </template>
