@@ -1,4 +1,7 @@
 <script setup lang="ts">
+definePageMeta({
+    rolMinimo: 'Admin'
+})
 import CrearProductoForm from '~/features/productos/components/CrearProductoForm.vue';
 import type { ProductoCreadoDto } from '../../features/productos/types'
 import CollapsibleSection from '~/components/CollapsibleSection.vue';

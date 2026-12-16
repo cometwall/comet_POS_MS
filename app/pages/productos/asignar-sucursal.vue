@@ -1,4 +1,7 @@
 <script setup lang="ts">
+definePageMeta({
+    rolMinimo: 'Admin'
+})
 import { useProductosStore } from '~/features/productos/store'
 import AsignarProductoSucursalForm from '~/features/sucursalProducto/components/AsignarProductoSucursalForm.vue'
 

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+definePageMeta({
+    rolMinimo: 'Admin'
+})
 import { useProductosStore } from '~/features/productos/store'
 import { useAuthStore } from '~/features/auth/store'
 import { useSucursalProductoStore } from '~/features/sucursalProducto/store'
@@ -201,12 +204,15 @@ function estaAsignadaAMiSucursal(varianteId: number): boolean {
 
                                                         <!-- Estado de asignacion -->
                                                         <td class="px-4 py-3">
-                                                            <span
+                                                            <NuxtLink
                                                                 v-if="authStore.tieneRol('SuperAdmin')"
-                                                                class="text-sm font-medium text-blue-600"
+                                                                :to="{path: '/productos/asignar-sucursal', query: {
+                                                                    varianteId: variante.id, productoId: producto.id
+                                                                }}"
+                                                                class="text-sm font-medium text-blue-600 hover:text-blue-700"
                                                             >
                                                                 Agregar a sucursal
-                                                            </span>
+                                                            </NuxtLink>
 
                                                             <span
                                                                 v-else-if="estaAsignadaAMiSucursal(variante.id)"
@@ -215,12 +221,15 @@ function estaAsignadaAMiSucursal(varianteId: number): boolean {
                                                                 Ya en tu sucursal
                                                             </span>
 
-                                                            <span
+                                                            <NuxtLink
                                                                 v-else
-                                                                class="font-medium text-blue-600"
+                                                                :to="{ path: '/productos/asignar-sucursal', query: {
+                                                                    varianteId: variante.id, productoId: producto.id
+                                                                }}"
+                                                                class="font-medium text-blue-600 hover:text-blue-700"
                                                             >
                                                                 + Agregar a mi sucursal
-                                                            </span>
+                                                            </NuxtLink>
                                                         </td>
                                                     </tr>
                                                 </tbody>
