@@ -1,11 +1,20 @@
 <script setup lang="ts">
+import { useAuthStore } from '~/features/auth/store'
+const authStore = useAuthStore()
 const {isOpen, cerrar } = useSidebar()
 
-const menuItems = [
-    {name: 'Dashboard', to: '/dashboard'},
-    {name: 'Usuarios', to: '/usuarios'},
-    {name: 'Nuevo Producto', to: '/productos/nuevo'},
-]
+const menuItems = computed(() => {
+    const items = [
+        { name: 'Dashboard', to: '/dashboard' },
+        { name: 'Usuarios', to: '/usuarios' },
+    ]
+
+    if (authStore.tieneNivel('Admin')){
+        items.push({ name: 'Productos', to: '/productos'})
+    }
+
+    return items
+})
 
 const handleKeydown = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && isOpen.value){
