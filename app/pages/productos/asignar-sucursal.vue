@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import IdentificadorForm from '~/features/identificadores/components/IdentificadorForm.vue'
+import AtributosVariantesPanel from '~/features/productos/components/AtributosVariantesPanel.vue'
 definePageMeta({
     rolMinimo: 'Admin'
 })
 import { useProductosStore } from '~/features/productos/store'
+import RetornablesPanel from '~/features/retornables/components/RetornablesPanel.vue'
 import AsignarProductoSucursalForm from '~/features/sucursalProducto/components/AsignarProductoSucursalForm.vue'
 
 const route = useRoute()
@@ -76,6 +79,18 @@ onMounted(async () => {
             <div class="rounded-lg bg-white p-6 shadow-sm">
                 <AsignarProductoSucursalForm :variante-id="varianteId" />
             </div>
+
+            <CollapsibleSection titulo="Codigos de barra" :opcional="true">
+                <IdentificadorForm :variante-id="varianteId" />
+            </CollapsibleSection>
+
+            <CollapsibleSection titulo="Atributos y variantes" :opcional="true">
+                <AtributosVariantesPanel :producto-id="productoId" />
+            </CollapsibleSection>
+
+            <CollapsibleSection titulo="Envases retornables" :opcional="true">
+                <RetornablesPanel :variante-id="varianteId"/>
+            </CollapsibleSection>
         </template>
     </div>
 </template>
