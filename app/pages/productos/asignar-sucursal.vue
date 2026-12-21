@@ -7,6 +7,7 @@ definePageMeta({
 import { useProductosStore } from '~/features/productos/store'
 import RetornablesPanel from '~/features/retornables/components/RetornablesPanel.vue'
 import AsignarProductoSucursalForm from '~/features/sucursalProducto/components/AsignarProductoSucursalForm.vue'
+import CollapsibleSection from '~/components/CollapsibleSection.vue'
 
 const route = useRoute()
 const productosStore = useProductosStore()
