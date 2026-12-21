@@ -5,6 +5,7 @@ definePageMeta({
 import { useProductosStore } from '~/features/productos/store'
 import { useAuthStore } from '~/features/auth/store'
 import { useSucursalProductoStore } from '~/features/sucursalProducto/store'
+import type { SucursalProductoDto } from '~/features/sucursalProducto/types'
 
 const authStore = useAuthStore()
 const sucursalProductoStore = useSucursalProductoStore()
@@ -44,13 +45,16 @@ async function toggleExpandir(productoId: number) {
 }
 
 function estaAsignadaAMiSucursal(varianteId: number): boolean {
-    if (authStore.usuario?.sucursalId == null) return false
+    return obtenerAsignacionPropia(varianteId) !== undefined
+}
 
-    return sucursalProductoStore
-        .obtenerPorVariante(varianteId)
-        .some(as =>
-            as.sucursalId === authStore.usuario!.sucursalId
-        )
+function obtenerAsignacionPropia(varianteId: number): SucursalProductoDto | undefined {
+    if (authStore.usuario?.sucursalId == null) 
+        return undefined
+
+        return sucursalProductoStore
+            .obtenerPorVariante(varianteId)
+            .find(a => a.sucursalId === authStore.usuario!.sucursalId)
 }
 </script>
 
@@ -99,7 +103,6 @@ function estaAsignadaAMiSucursal(varianteId: number): boolean {
                             <th class="w-10 px-4 py-4"></th>
                             <th class="px-6 py-4">Nombre</th>
                             <th class="px-6 py-4">SKU</th>
-                            <th class="px-6 py-4">Precio de venta</th>
                         </tr>
                     </thead>
 
@@ -145,9 +148,6 @@ function estaAsignadaAMiSucursal(varianteId: number): boolean {
                                 <td class="px-6 py-4 font-medium text-gray-600">
                                     {{ producto.sku ?? 'Sin SKU' }}
                                 </td>
-                                <td class="px-6 py-4 font-medium text-gray-900">
-                                    {{ producto.precioVenta }}
-                                </td>
                             </tr>
 
                             <!-- Fila de variantes -->
@@ -155,11 +155,8 @@ function estaAsignadaAMiSucursal(varianteId: number): boolean {
                                 v-if="productoExpandidoId === producto.id"
                                 class="bg-gray-50"
                             >
-                                <td colspan="4" class="px-6 py-4">
+                                <td colspan="3" class="px-6 py-4">
                                     <div class="pl-8">
-                                        <h4 class="mb-3 text-sm font-semibold text-gray-700">
-                                            Variantes de {{ producto.nombre }}
-                                        </h4>
 
                                         <div
                                             v-if="productosStore.variantes.length > 0"
@@ -170,9 +167,7 @@ function estaAsignadaAMiSucursal(varianteId: number): boolean {
                                                 <thead class="bg-gray-100 text-xs uppercase
                                                 text-gray-600">
                                                     <tr>
-                                                        <th class="px-4 py-3">SKU</th>
-                                                        <th class="px-4 py-3">Nombre</th>
-                                                        <th class="px-4 py-3">Precio</th>
+                                                        <th class="px-4 py-3">Precio / Datos de sucursal</th>
                                                         <th class="px-4 py-3">Tipo</th>
                                                         <th class="px-4 py-3">asignacion</th>
                                                     </tr>
@@ -183,49 +178,108 @@ function estaAsignadaAMiSucursal(varianteId: number): boolean {
                                                         v-for="variante in productosStore.variantes"
                                                         :key="variante.id"
                                                     >
-                                                        <td class="px-4 py-3 text-gray-600">{{ variante.sku }}</td>
-                                                        <td class="px-4 py-3 text-gray-900">{{ variante.nombre }}</td>
-                                                        <td class="px-4 py-3 text-gray-900">{{ variante.precioVenta }}</td>
+                                                        <!-- Precio y datos de sucursal -->
                                                         <td class="px-4 py-3">
-                                                            <span
-                                                                v-if="variante.esDefault"
-                                                                class="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs
-                                                                font-medium text-green-700"
+                                                            <template
+                                                                v-if="!authStore.tieneRol('SuperAdmin') && obtenerAsignacionPropia(variante.id)"
                                                             >
-                                                            Predeterminado
-                                                            </span>
-                                                            <span
-                                                                v-else
-                                                                class="text-xs text-gray-500"
+                                                                <div class="space-y-1 text-gray-700">
+                                                                    <p>
+                                                                        <span class="font-medium">Precio:</span>
+                                                                        {{  obtenerAsignacionPropia(variante.id)?.precioVenta }}
+                                                                    </p>
+                                                                    <p>
+                                                                        <span class="font-medium">Stock minimo:</span>
+                                                                        {{  obtenerAsignacionPropia(variante.id)?.stockMinimo }}
+                                                                    </p>
+                                                                    <p>
+                                                                        <span class="font-medium">Stock máximo:</span>
+                                                                        {{  obtenerAsignacionPropia(variante.id)?.stockMaximo }}
+                                                                    </p>
+                                                                    <p>
+                                                                        <span class="font-medium">Punto sw reorden:</span>
+                                                                        {{  obtenerAsignacionPropia(variante.id)?.puntoReorden }}
+                                                                    </p>
+                                                                    <p>
+                                                                        <span class="font-medium">Ubicacion:</span>
+                                                                        {{  obtenerAsignacionPropia(variante.id)?.ubicacion || 'Sin ubicacion'}}
+                                                                    </p>
+                                                                </div>
+                                                            </template>
+
+                                                            <template v-else>
+                                                                <p class="font-medium text-gray-900">
+                                                                    Precio base: {{variante.precioVenta }}
+                                                                </p>
+                                                            </template>
+                                                        </td>
+
+                                                        <!-- Tipo de variante -->
+                                                        <td class="px-4 py-3">
+                                                            <template
+                                                                v-if="authStore.tieneRol('SuperAdmin') || !obtenerAsignacionPropia(variante.id)"
                                                             >
-                                                                Variante
+                                                                <span
+                                                                    v-if="variante.esDefault"
+                                                                    class="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs font-medium
+                                                                    text-green-700"
+                                                                >
+                                                                    Prefeterminado
+                                                                </span>
+
+                                                                <span
+                                                                    v-else
+                                                                    class="text-xs text-gray-500"
+                                                                >
+                                                                    Variante
+                                                                </span>
+                                                            </template>
+
+                                                            <span v-else class="text-xs text-gray-400">
+                                                                -
                                                             </span>
                                                         </td>
 
-                                                        <!-- Estado de asignacion -->
+                                                        <!-- Asignacion -->
                                                         <td class="px-4 py-3">
                                                             <NuxtLink
                                                                 v-if="authStore.tieneRol('SuperAdmin')"
-                                                                :to="{path: '/productos/asignar-sucursal', query: {
-                                                                    varianteId: variante.id, productoId: producto.id
-                                                                }}"
+                                                                :to="{
+                                                                    path: '/productos/asignar-sucursal',
+                                                                    query: {
+                                                                        varianteId: variante.id,
+                                                                        productoId: producto.id
+                                                                    }
+                                                                }"
                                                                 class="text-sm font-medium text-blue-600 hover:text-blue-700"
                                                             >
-                                                                Agregar a sucursal
+                                                                Asignar a sucursal
                                                             </NuxtLink>
 
-                                                            <span
+                                                            <NuxtLink
                                                                 v-else-if="estaAsignadaAMiSucursal(variante.id)"
-                                                                class="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700"
+                                                                :to="{
+                                                                    path: '/productos/asignar-sucursal',
+                                                                    query: {
+                                                                        varianteId: variante.id,
+                                                                        productoId: producto.id
+                                                                    }
+                                                                }"
+                                                                class="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs
+                                                                font-medium text-medium text-green-700 hover:bg-green-200"
                                                             >
                                                                 Ya en tu sucursal
-                                                            </span>
+                                                            </NuxtLink>
 
                                                             <NuxtLink
                                                                 v-else
-                                                                :to="{ path: '/productos/asignar-sucursal', query: {
-                                                                    varianteId: variante.id, productoId: producto.id
-                                                                }}"
+                                                                :to="{
+                                                                    path: '/productos/asignar-sucursal',
+                                                                    query: {
+                                                                        varianteId: variante.id,
+                                                                        productoId: producto.id
+                                                                    }
+                                                                }"
                                                                 class="font-medium text-blue-600 hover:text-blue-700"
                                                             >
                                                                 + Agregar a mi sucursal
@@ -251,7 +305,7 @@ function estaAsignadaAMiSucursal(varianteId: number): boolean {
                         <!-- Sin resultados -->
                         <tr v-if="productosFiltrados.length === 0">
                             <td
-                                colspan="4"
+                                colspan="3"
                                 class="px-6 py-10 text-center text-gray-500"
                             >
                                 No se encontraron productos.
