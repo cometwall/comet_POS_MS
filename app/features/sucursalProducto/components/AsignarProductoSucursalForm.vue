@@ -28,6 +28,11 @@ const asignados = computed(() =>
     sucursalProductoStore.obtenerPorVariante(props.varianteId)
 )
 
+const asignadosVisibles = computed(() =>{
+    if (esSuperAdmin.value) return asignados.value
+    return asignados.value.filter(a => a.sucursalId === miSucursalId.value)
+})
+
 //Sucursal disponible para asignar
 const sucursalesDisponibles = computed(() =>
     sucursalesStore.sucursales.filter(sucursal =>
@@ -175,11 +180,11 @@ async function asignarProductoSucursal() {
         <!-- A. Sucursales asignadas -->
         <section class="space-y-4">
             <h3 class="font-medium">
-                Sucursales Asignadas
+                Sucursal Asignada
             </h3>
 
             <p
-                v-if="asignados.length === 0"
+                v-if="asignadosVisibles.length === 0"
                 class="text-sm text-gray-500"
             >
                 Esta variante no está asignada a ninguna sucursal.
@@ -190,7 +195,7 @@ async function asignarProductoSucursal() {
                 class="divide-y rounded-lg border"
             >
                 <li
-                    v-for="asignacion in asignados"
+                    v-for="asignacion in asignadosVisibles"
                     :key="asignacion.sucursalId"
                     class="space-y-2 p-3"
                 >
